@@ -27,6 +27,8 @@ LedgerDesign -> none
 
 `App/Ledger.entitlements` contains `group.app.ledger.local`. The identifier string lives in `AppContainer`, not in a view.
 
+`LedgerPersistence` opens a GRDB `DatabaseQueue` and applies migration `v1`. The Daily screen does not open the database.
+
 GRDB is not a dependency yet. Slice 2 adds `DatabaseQueue`, `sql/schema.sql`, and the migrator. The schema file stays in the Phase 4 research tree until that slice copies it into this project.
 
 There is no URL session, no usage-description key for the local network, and no ATS exception. Generated Info.plist only sets the display name, category, portrait, and an empty launch screen.

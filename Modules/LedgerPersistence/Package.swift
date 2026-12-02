@@ -9,15 +9,25 @@ let package = Package(
     ],
     dependencies: [
         .package(path: "../LedgerDomain"),
+        .package(url: "https://github.com/groue/GRDB.swift.git", exact: "7.12.1"),
     ],
     targets: [
         .target(
             name: "LedgerPersistence",
-            dependencies: ["LedgerDomain"]
+            dependencies: [
+                "LedgerDomain",
+                .product(name: "GRDB", package: "GRDB"),
+            ],
+            resources: [
+                .copy("schema.sql"),
+            ]
         ),
         .testTarget(
             name: "LedgerPersistenceTests",
-            dependencies: ["LedgerPersistence"]
+            dependencies: [
+                "LedgerPersistence",
+                .product(name: "GRDB", package: "GRDB"),
+            ]
         ),
     ]
 )
